@@ -3,8 +3,9 @@
 export const Colors = {
   primary: '#0065FF',
 
-  // Full-screen background gradient: faint blue glow at top fading to near-black.
-  bgGradient: ['#0B1A2E', '#070D18', '#04070D'] as const,
+  // Full-screen background: a radial blue glow (upper area) fading to near-black.
+  bgBase: '#04070D',
+  glow: ['#2F74E0', '#16407C', '#0A1B33', '#04070D'] as const, // core -> edge
   // Blue pill button gradient.
   buttonGradient: ['#2A86FF', '#0065FF'] as const,
 
