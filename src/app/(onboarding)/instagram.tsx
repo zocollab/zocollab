@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ScreenBackground } from '@/components/screen-background';
 import { ScreenHeader } from '@/components/screen-header';
+import { ScreenIntro } from '@/components/screen-intro';
 import { TextField } from '@/components/text-field';
 import { Colors } from '@/constants/colors';
 
@@ -29,15 +30,16 @@ export default function Instagram() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={styles.container}>
-          <LinearGradient colors={INSTAGRAM_GRADIENT} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.badge}>
-            <Ionicons name="logo-instagram" size={20} color="#fff" />
-          </LinearGradient>
-          <Text style={styles.eyebrow}>SECURITY SANDBOX API</Text>
-          <Text style={styles.heading}>Link Instagram Profile</Text>
-          <Text style={styles.paragraph}>
-            Our system calls Meta APIs to fetch your active reach stats, audience hubs, and
-            niche classifications.
-          </Text>
+          <ScreenIntro
+            badge={
+              <LinearGradient colors={INSTAGRAM_GRADIENT} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.badge}>
+                <Ionicons name="logo-instagram" size={20} color="#fff" />
+              </LinearGradient>
+            }
+            eyebrow="SECURITY SANDBOX API"
+            title="Link Instagram Profile"
+            description="Our system calls Meta APIs to fetch your active reach stats, audience hubs, and niche classifications."
+          />
 
           <View style={styles.fields}>
             <TextField
@@ -80,16 +82,12 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   container: { flex: 1, paddingHorizontal: 20, paddingTop: 12 },
   badge: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
+    width: 44,
+    height: 44,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 14,
   },
-  eyebrow: { color: Colors.textMuted, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
-  heading: { color: Colors.textPrimary, fontSize: 22, fontWeight: '800', marginTop: 4 },
-  paragraph: { color: Colors.textMuted, fontSize: 14, marginTop: 10, lineHeight: 20 },
   fields: { marginTop: 28, gap: 18 },
   footer: { marginTop: 'auto', paddingBottom: 24 },
   authButton: {
