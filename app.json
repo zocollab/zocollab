@@ -2,6 +2,7 @@
   "expo": {
     "name": "ZoCollab",
     "slug": "zocollab-app",
+    "owner": "ganeshpalli54",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -41,6 +42,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "e9bae71e-ed5b-4f5f-9260-db95f2dedafc"
+      }
     }
   }
 }
