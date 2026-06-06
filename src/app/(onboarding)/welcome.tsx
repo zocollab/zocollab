@@ -5,13 +5,12 @@ import { StyleSheet, View } from 'react-native';
 import { PrimaryButton } from '@/components/primary-button';
 import { ScreenBackground } from '@/components/screen-background';
 
-// Exact assets exported from Figma (file PCAQOGUpH8Emr1Ljg5Ft3J, welcome frame 1:3642).
-const BG = require('../../../assets/figma/onboarding/welcome/bg.png');
+// ZoCollab wordmark exported from Figma (file PCAQOGUpH8Emr1Ljg5Ft3J, node 1:3643).
 const LOGO = require('../../../assets/figma/onboarding/welcome/logo.png');
 
 export default function Welcome() {
   return (
-    <ScreenBackground source={BG}>
+    <ScreenBackground>
       <View style={styles.container}>
         <View style={styles.center}>
           {/* ZoCollab wordmark is a logo image in Figma (267x59), not text. */}

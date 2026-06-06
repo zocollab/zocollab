@@ -3,8 +3,8 @@
 export const Colors = {
   primary: '#0065FF',
 
-  // Near-black base behind the onboarding background image.
-  bgBase: '#04070D',
+  // Near-black base behind the onboarding background glow (sampled from Figma).
+  bgBase: '#02040C',
 
   // Surfaces.
   card: '#10151E',
