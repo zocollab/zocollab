@@ -1,31 +1,30 @@
 // src/app/(onboarding)/welcome.tsx
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Platform, StyleSheet, Text, View } from 'react-native';
-import { GradientBackground } from '@/components/gradient-background';
+import { StyleSheet, View } from 'react-native';
 import { PrimaryButton } from '@/components/primary-button';
-import { Colors } from '@/constants/colors';
+import { ScreenBackground } from '@/components/screen-background';
+
+// Exact assets exported from Figma (file PCAQOGUpH8Emr1Ljg5Ft3J, welcome frame 1:3642).
+const BG = require('../../../assets/figma/onboarding/welcome/bg.png');
+const LOGO = require('../../../assets/figma/onboarding/welcome/logo.png');
 
 export default function Welcome() {
   return (
-    <GradientBackground>
+    <ScreenBackground source={BG}>
       <View style={styles.container}>
         <View style={styles.center}>
-          <Text style={styles.wordmark}>ZoCollab</Text>
+          {/* ZoCollab wordmark is a logo image in Figma (267x59), not text. */}
+          <Image source={LOGO} style={styles.logo} contentFit="contain" />
         </View>
         <PrimaryButton label="Get Started" onPress={() => router.push('/(onboarding)/role')} />
       </View>
-    </GradientBackground>
+    </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, paddingHorizontal: 20, paddingBottom: 24 },
+  container: { flex: 1, paddingHorizontal: 16, paddingBottom: 32 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  wordmark: {
-    color: Colors.textPrimary,
-    fontSize: 44,
-    fontWeight: '500',
-    // System serif approximation of the Figma wordmark; refine font later.
-    fontFamily: Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' }),
-  },
+  logo: { width: 267, height: 59 },
 });

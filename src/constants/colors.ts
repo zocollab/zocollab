@@ -3,11 +3,8 @@
 export const Colors = {
   primary: '#0065FF',
 
-  // Full-screen background: a radial blue glow (upper area) fading to near-black.
+  // Near-black base behind the onboarding background image.
   bgBase: '#04070D',
-  glow: ['#2F74E0', '#16407C', '#0A1B33', '#04070D'] as const, // core -> edge
-  // Blue pill button gradient.
-  buttonGradient: ['#2A86FF', '#0065FF'] as const,
 
   // Surfaces.
   card: '#10151E',
