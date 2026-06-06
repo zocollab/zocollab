@@ -1,20 +1,17 @@
 // src/app/(onboarding)/welcome.tsx
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { PrimaryButton } from '@/components/primary-button';
 import { ScreenBackground } from '@/components/screen-background';
-
-// ZoCollab wordmark exported from Figma (file PCAQOGUpH8Emr1Ljg5Ft3J, node 1:3643).
-const LOGO = require('../../../assets/figma/onboarding/welcome/logo.png');
+import { Colors } from '@/constants/colors';
 
 export default function Welcome() {
   return (
     <ScreenBackground>
       <View style={styles.container}>
         <View style={styles.center}>
-          {/* ZoCollab wordmark is a logo image in Figma (267x59), not text. */}
-          <Image source={LOGO} style={styles.logo} contentFit="contain" />
+          {/* Native serif wordmark (vector text = always crisp). */}
+          <Text style={styles.wordmark}>ZoCollab</Text>
         </View>
         <PrimaryButton label="Get Started" onPress={() => router.push('/(onboarding)/role')} />
       </View>
@@ -25,5 +22,11 @@ export default function Welcome() {
 const styles = StyleSheet.create({
   container: { flex: 1, paddingHorizontal: 16, paddingBottom: 32 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  logo: { width: 267, height: 59 },
+  wordmark: {
+    color: Colors.textPrimary,
+    fontSize: 40,
+    fontWeight: '500',
+    letterSpacing: 0.5,
+    fontFamily: Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' }),
+  },
 });

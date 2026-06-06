@@ -1,7 +1,7 @@
 // src/components/screen-background.tsx
+import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { Colors } from '@/constants/colors';
 
 type Props = {
@@ -10,35 +10,30 @@ type Props = {
   safe?: boolean;
 };
 
+// Stops sampled from the Figma background (center column, top -> bottom): a blue
+// glow near the top, fading to near-black mid-screen, with a faint blue glow at the
+// bottom. Rendered as a native/CSS gradient (smooth + dithered, never grainy).
+const COLORS = [
+  '#07152B', '#244C95', '#19386C', '#050D18', '#02040C', '#01030A', '#03101F', '#0A2A55', '#0B2E60',
+] as const;
+const LOCATIONS = [0, 0.13, 0.25, 0.4, 0.52, 0.66, 0.8, 0.92, 1] as const;
+
 /**
- * Shared onboarding background. Rebuilt as smooth vector gradients (NOT a raster
- * image) so it never bands and stays sharp at any resolution. Colors are sampled
- * directly from the Figma background asset: a blue glow in the upper area peaking
- * ~15% down, fading to near-black mid-screen, with a faint blue glow at the bottom.
+ * Shared onboarding background, reconstructed natively (not a raster image) for
+ * crisp, band-free quality. A near-vertical gradient with a slight diagonal sweep,
+ * approximating the Figma design.
  */
 export function ScreenBackground({ children, safe = true }: Props) {
   const Inner = safe ? SafeAreaView : View;
   return (
     <View style={[styles.fill, { backgroundColor: Colors.bgBase }]}>
-      <Svg style={StyleSheet.absoluteFill}>
-        <Defs>
-          {/* Upper blue glow (peak ~#25539d at ~15% height), fading to the base. */}
-          <RadialGradient id="topGlow" cx="50%" cy="15%" rx="82%" ry="44%" fx="53%" fy="13%">
-            <Stop offset="0%" stopColor="#2A56A6" stopOpacity={1} />
-            <Stop offset="38%" stopColor="#173A6E" stopOpacity={1} />
-            <Stop offset="68%" stopColor="#0A1B30" stopOpacity={1} />
-            <Stop offset="100%" stopColor={Colors.bgBase} stopOpacity={0} />
-          </RadialGradient>
-          {/* Faint blue glow rising from the very bottom edge (~#0a2d5e). */}
-          <RadialGradient id="bottomGlow" cx="50%" cy="100%" rx="75%" ry="24%" fx="50%" fy="100%">
-            <Stop offset="0%" stopColor="#0B2E60" stopOpacity={0.95} />
-            <Stop offset="100%" stopColor={Colors.bgBase} stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Rect x="0" y="0" width="100%" height="100%" fill={Colors.bgBase} />
-        <Rect x="0" y="0" width="100%" height="100%" fill="url(#topGlow)" />
-        <Rect x="0" y="0" width="100%" height="100%" fill="url(#bottomGlow)" />
-      </Svg>
+      <LinearGradient
+        colors={COLORS}
+        locations={LOCATIONS}
+        start={{ x: 0.25, y: 0 }}
+        end={{ x: 0.05, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
       <Inner style={styles.fill}>{children}</Inner>
     </View>
   );
