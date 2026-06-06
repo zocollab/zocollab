@@ -12,7 +12,8 @@ export default function RoleSelect() {
 
   function choose(role: Role) {
     setRole(role);
-    router.push('/(onboarding)/phone');
+    // Creator verifies by phone; Brand signs in with email/phone. Brands skip Instagram.
+    router.push(role === 'brand' ? '/(onboarding)/brand-signin' : '/(onboarding)/phone');
   }
 
   return (

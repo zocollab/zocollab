@@ -8,10 +8,16 @@ import { ScreenBackground } from '@/components/screen-background';
 import { ScreenHeader } from '@/components/screen-header';
 import { ScreenIntro } from '@/components/screen-intro';
 import { Colors } from '@/constants/colors';
+import { useOnboarding } from '@/context/onboarding';
 
 export default function Otp() {
+  const { role } = useOnboarding();
   const [code, setCode] = useState('');
   const complete = code.length === 4;
+
+  // Creators continue to link Instagram; brands skip that and finish onboarding.
+  const onContinue = () =>
+    role === 'brand' ? router.replace('/') : router.push('/(onboarding)/instagram');
 
   return (
     <ScreenBackground>
@@ -28,11 +34,7 @@ export default function Otp() {
         <OtpInput value={code} onChange={setCode} />
 
         <View style={styles.footer}>
-          <PrimaryButton
-            label="Continue Onboarding"
-            disabled={!complete}
-            onPress={() => router.push('/(onboarding)/instagram')}
-          />
+          <PrimaryButton label="Continue Onboarding" disabled={!complete} onPress={onContinue} />
         </View>
       </View>
     </ScreenBackground>
