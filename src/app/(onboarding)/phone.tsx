@@ -54,7 +54,7 @@ export default function Phone() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  container: { flex: 1, paddingHorizontal: 20, paddingTop: 12 },
+  container: { flex: 1, paddingHorizontal: 20, paddingTop: 40 },
   fieldWrap: { marginTop: 28 },
   footer: { marginTop: 'auto', paddingBottom: 24 },
 });

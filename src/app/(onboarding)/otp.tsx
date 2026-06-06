@@ -40,7 +40,7 @@ export default function Otp() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, paddingHorizontal: 20, paddingTop: 12 },
+  container: { flex: 1, paddingHorizontal: 20, paddingTop: 40 },
   label: {
     color: Colors.textMuted,
     fontSize: 12,

@@ -51,7 +51,7 @@ export default function RoleSelect() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, paddingHorizontal: 20, paddingTop: 12 },
+  container: { flex: 1, paddingHorizontal: 20, paddingTop: 40 },
   title: {
     color: Colors.textPrimary,
     fontSize: 28,

@@ -80,7 +80,7 @@ export default function Instagram() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  container: { flex: 1, paddingHorizontal: 20, paddingTop: 12 },
+  container: { flex: 1, paddingHorizontal: 20, paddingTop: 40 },
   badge: {
     width: 44,
     height: 44,
