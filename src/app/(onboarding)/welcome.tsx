@@ -27,6 +27,6 @@ const styles = StyleSheet.create({
     color: Colors.textPrimary,
     fontSize: 46,
     letterSpacing: 0.5,
-    fontFamily: Fonts.serif,
+    fontFamily: Fonts.serifMedium,
   },
 });
