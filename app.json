@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "zocollab-app",
+    "name": "ZoCollab",
     "slug": "zocollab-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "zocollabapp",
+    "scheme": "zocollab",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
