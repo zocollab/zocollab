@@ -29,12 +29,11 @@ export default function Home() {
         data={data}
         keyExtractor={(item) => item.id}
         showsVerticalScrollIndicator={false}
-        // TikTok-style snapping: a light flick smoothly snaps to the next reel
-        // (one page at a time), instead of pagingEnabled's stiff full-drag feel.
+        // TikTok-style snapping: natural momentum glides and softly settles onto
+        // the next reel's boundary (snapToInterval) for a smooth, fluid transition.
         snapToInterval={h}
         snapToAlignment="start"
         decelerationRate="normal"
-        disableIntervalMomentum
         getItemLayout={(_, index) => ({ length: h, offset: h * index, index })}
         renderItem={({ item }) => (
           <FeedCard post={item} height={h} liked={liked.has(item.id)} onToggleLike={() => toggleLike(item.id)} />
