@@ -15,9 +15,9 @@ export default function Otp() {
   const [code, setCode] = useState('');
   const complete = code.length === 4;
 
-  // Creators continue to link Instagram; brands skip that and finish onboarding.
+  // Creators continue to link Instagram; brands finish onboarding -> app home.
   const onContinue = () =>
-    role === 'brand' ? router.replace('/') : router.push('/(onboarding)/instagram');
+    role === 'brand' ? router.replace('/home') : router.push('/(onboarding)/instagram');
 
   return (
     <ScreenBackground>

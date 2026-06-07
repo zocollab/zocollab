@@ -19,8 +19,8 @@ export default function Instagram() {
   const [userId, setUserId] = useState('');
   const [password, setPassword] = useState('');
 
-  // End of this onboarding pass — return to the app root.
-  const finish = () => router.replace('/');
+  // End of onboarding — go to the app home.
+  const finish = () => router.replace('/home');
 
   return (
     <ScreenBackground>
