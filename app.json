@@ -37,7 +37,11 @@
           }
         }
       ],
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        { "photosPermission": "Allow ZoCollab to access your photos to attach campaign images." }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

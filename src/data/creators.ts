@@ -30,3 +30,18 @@ export const FEATURED_CREATORS: Creator[] = [
   { id: 'f5', handle: '@arjun.shoots', category: 'Lifestyle', image: img('zoco-f5'), avatar: ava(8), reachLabel: '640K Reach', er: '7.1% ER', followers: '640K', avgViews: '120K' },
   { id: 'f6', handle: '@nadia.flux', category: 'Fitness', image: img('zoco-f6'), avatar: ava(27), reachLabel: '930K Reach', er: '9.2% ER', followers: '930K', avgViews: '210K' },
 ];
+
+export type SelectCreator = {
+  id: string;
+  name: string;
+  category: string;
+  reach: string;
+  avatar: string;
+};
+
+export const SELECT_CREATORS: SelectCreator[] = [
+  { id: 's1', name: 'Lisa', category: 'Skincare', reach: '3M', avatar: ava(47) },
+  { id: 's2', name: 'Sneha', category: 'Skincare', reach: '1.2M', avatar: ava(31) },
+  { id: 's3', name: 'shredded', category: 'Skincare', reach: '25K', avatar: ava(11) },
+  { id: 's4', name: 'twisha', category: 'Skincare', reach: '1.6M', avatar: ava(44) },
+];
