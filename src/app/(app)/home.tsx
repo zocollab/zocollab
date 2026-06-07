@@ -33,7 +33,7 @@ export default function Home() {
         // (one page at a time), instead of pagingEnabled's stiff full-drag feel.
         snapToInterval={h}
         snapToAlignment="start"
-        decelerationRate="fast"
+        decelerationRate="normal"
         disableIntervalMomentum
         getItemLayout={(_, index) => ({ length: h, offset: h * index, index })}
         renderItem={({ item }) => (
