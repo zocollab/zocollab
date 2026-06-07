@@ -3,9 +3,15 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { formatCount } from '@/data/feed';
 
-type Props = { likes: number; deals: number; liked: boolean; onToggleLike: () => void };
+type Props = {
+  likes: number;
+  deals: number;
+  liked: boolean;
+  onToggleLike: () => void;
+  onMore: () => void;
+};
 
-export function FeedActionRail({ likes, deals, liked, onToggleLike }: Props) {
+export function FeedActionRail({ likes, deals, liked, onToggleLike, onMore }: Props) {
   return (
     <View style={styles.rail}>
       <Pressable onPress={onToggleLike} style={styles.item}>
@@ -16,7 +22,7 @@ export function FeedActionRail({ likes, deals, liked, onToggleLike }: Props) {
         <MaterialCommunityIcons name="handshake-outline" size={30} color="#fff" />
         <Text style={styles.label}>{deals} Deal</Text>
       </View>
-      <Pressable style={styles.item}>
+      <Pressable onPress={onMore} style={styles.item}>
         <Ionicons name="ellipsis-horizontal" size={28} color="#fff" />
         <Text style={styles.label}>More</Text>
       </Pressable>
