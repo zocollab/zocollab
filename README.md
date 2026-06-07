@@ -1,56 +1,94 @@
-# Welcome to your Expo app 👋
+# ZoCollab 📱
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile app (iOS + Android, single codebase) that connects **Instagram creators** with
+**brands** for collaborations — a two-sided marketplace.
 
-## Get started
+Built with **Expo SDK 56**, React Native, TypeScript, **Expo Router** (file-based routing),
+and **Supabase** for auth + database.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## ⚠️ Expo Go does NOT work for this project
 
-2. Start the app
+This app runs on **Expo SDK 56** (React 19 / RN 0.85). The public **Expo Go** app does not
+include this SDK's runtime, so it will say **"Project is incompatible / not compatible —
+update Expo Go"** — and updating Expo Go will **not** fix it. This is expected.
 
-   ```bash
-   npx expo start
-   ```
+**Run it one of these ways instead** (all explained below): **web browser**, the
+**prebuilt APK**, or a **development build**.
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Getting started
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+### 1. Clone & install
 ```bash
-npm run reset-project
+git clone https://github.com/zocollab/zocollab.git
+cd zocollab
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Add your environment file
+The real Supabase keys are **not** committed (they're secret). Create `.env` from the
+template and fill it in:
+```bash
+cp .env.example .env
+```
+Then edit `.env`:
+```
+EXPO_PUBLIC_SUPABASE_URL=your-project-url
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
+(Find these in your Supabase project → Settings → API. The app's current screens are
+UI-only and don't call Supabase yet, so it will still run with placeholder values.)
 
-### Other setup steps
+### 3. Run it
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+**Option A — Web (easiest; works on any laptop, no account, no Expo Go):**
+```bash
+npx expo start
+```
+Then press **`w`** to open in your browser, or open the printed `http://localhost:8081`
+(the port may differ). Every screen works in the browser.
 
-## Learn more
+**Option B — Phone via the prebuilt APK (standalone, no Expo Go):**
+Open this link on an Android phone and install it:
+<https://expo.dev/accounts/ganeshpalli54/projects/zocollab-app/builds/3cfa98ec-32c7-4ef8-b059-a174ebfd0b09>
+(Allow "install from unknown sources" if prompted.)
 
-To learn more about developing your project with Expo, look at the following resources:
+**Option C — Development build (hot-reload on a real phone — the Expo Go replacement):**
+Install a one-time custom dev client, then connect to it:
+```bash
+# build the dev client (cloud) — needs an Expo account (eas login)
+npx eas-cli build --platform android --profile development
+# install the resulting APK on your phone, then:
+npx expo start --dev-client
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+## Project structure
 
-Join our community of developers creating universal apps.
+```
+src/
+  app/                 # Expo Router routes (file-based)
+    index.tsx          # entry → redirects to onboarding
+    (onboarding)/      # welcome, role, phone, otp, brand-signin, instagram
+    (app)/             # the logged-in app: tab bar + home feed, explore, etc.
+    create-campaign.tsx, select-creator.tsx
+  components/          # reusable UI (feed/, explore/, campaign/, shared)
+  constants/           # colors, fonts
+  context/             # onboarding context
+  data/                # mock data (feed, creators)
+  lib/                 # supabase client
+docs/superpowers/      # design specs + implementation plans
+assets/                # icons, splash, images
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Notes for contributors
+
+- **Don't commit** `node_modules/`, `.expo/`, `.env`, or the generated `/ios` & `/android`
+  folders — they're gitignored and regenerated automatically.
+- The app uses typed routes; run `npx tsc --noEmit` to type-check.
+- Builds use **EAS** (`eas.json`): `preview` → installable APK, `production` → app bundle,
+  `development` → dev client. EAS commands require `eas login` to the project's Expo account.
