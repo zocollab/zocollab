@@ -40,9 +40,13 @@ export default function Home() {
         data={data}
         keyExtractor={(item) => item.id}
         showsVerticalScrollIndicator={false}
-        // Instagram/TikTok feel: native paging — exactly one reel per swipe.
-        // (Best judged on a touchscreen; desktop mouse-wheel paging feels stiffer.)
-        pagingEnabled
+        // Reels feel: a light flick advances exactly one reel (snap to each card,
+        // momentum capped to one page, fast settle). Responds to flick velocity, so
+        // it needs far less drag than pagingEnabled. Best judged on a touchscreen.
+        snapToInterval={h}
+        snapToAlignment="start"
+        decelerationRate="fast"
+        disableIntervalMomentum
         getItemLayout={(_, index) => ({ length: h, offset: h * index, index })}
         renderItem={renderItem}
         // Perf: keep neighbours mounted so the next reel is ready, but drop far ones.
