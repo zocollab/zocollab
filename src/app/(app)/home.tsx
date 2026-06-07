@@ -28,9 +28,13 @@ export default function Home() {
       <FlatList
         data={data}
         keyExtractor={(item) => item.id}
-        pagingEnabled
         showsVerticalScrollIndicator={false}
+        // TikTok-style snapping: a light flick smoothly snaps to the next reel
+        // (one page at a time), instead of pagingEnabled's stiff full-drag feel.
+        snapToInterval={h}
+        snapToAlignment="start"
         decelerationRate="fast"
+        disableIntervalMomentum
         getItemLayout={(_, index) => ({ length: h, offset: h * index, index })}
         renderItem={({ item }) => (
           <FeedCard post={item} height={h} liked={liked.has(item.id)} onToggleLike={() => toggleLike(item.id)} />
