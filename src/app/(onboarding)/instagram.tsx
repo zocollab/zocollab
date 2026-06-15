@@ -3,28 +3,58 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ScreenBackground } from '@/components/screen-background';
 import { ScreenHeader } from '@/components/screen-header';
 import { ScreenIntro } from '@/components/screen-intro';
 import { TextField } from '@/components/text-field';
-import { Colors } from '@/constants/colors';
+import { useAuth } from '@/context/auth';
+import { supabase } from '@/lib/supabase';
 
 const INSTAGRAM_GRADIENT = ['#C13584', '#E1306C', '#F56040'] as const;
 
+/** Strip a leading "@" and whitespace from the entered User ID. */
+function normalizeHandle(raw: string): string {
+  return raw.trim().replace(/^@+/, '').replace(/\s+/g, '');
+}
+
 export default function Instagram() {
-  // UI-only pass: these fields are intentionally inert. The real integration will
-  // replace the password field with Instagram/Facebook OAuth — credentials are never
-  // collected or transmitted from here. See spec 2026-06-06-onboarding-auth-flow-design.
+  // The User ID is saved as the creator's Instagram handle. The Password field is
+  // intentionally inert — it is never stored or transmitted (collecting a third
+  // party's password is unsafe and violates Meta's terms). Real integration will
+  // replace it with OAuth.
+  const { session, refreshProfile } = useAuth();
   const [userId, setUserId] = useState('');
   const [password, setPassword] = useState('');
+  const [saving, setSaving] = useState(false);
 
-  // End of onboarding — go to the app home.
-  const finish = () => router.replace('/home');
+  // End of onboarding — persist the handle (if any), mark complete, go to the app.
+  async function finish(withHandle: boolean) {
+    if (saving) return;
+    if (!session) {
+      router.replace('/(onboarding)/welcome');
+      return;
+    }
+    setSaving(true);
+    const { error } = await supabase
+      .from('profiles')
+      .update({
+        instagram_handle: withHandle ? normalizeHandle(userId) || null : null,
+        onboarding_completed: true,
+      })
+      .eq('id', session.user.id);
+    setSaving(false);
+    if (error) {
+      Alert.alert('Something went wrong', error.message);
+      return;
+    }
+    await refreshProfile();
+    router.replace('/home');
+  }
 
   return (
     <ScreenBackground>
-      <ScreenHeader action={{ label: 'SKIP', onPress: finish }} />
+      <ScreenHeader action={{ label: 'SKIP', onPress: () => finish(false) }} />
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -61,7 +91,7 @@ export default function Instagram() {
           </View>
 
           <View style={styles.footer}>
-            <Pressable onPress={finish} style={({ pressed }) => pressed && styles.pressed}>
+            <Pressable onPress={() => finish(true)} style={({ pressed }) => pressed && styles.pressed}>
               <LinearGradient
                 colors={INSTAGRAM_GRADIENT}
                 start={{ x: 0, y: 0 }}

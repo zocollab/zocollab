@@ -1,11 +1,18 @@
 // src/app/(app)/_layout.tsx
 import { Ionicons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
+import { useAuth } from '@/context/auth';
 
 const ACTIVE = '#FFFFFF';
 const INACTIVE = '#6B7689';
 
 export default function AppTabsLayout() {
+  const { loading, session } = useAuth();
+
+  // Protect the logged-in app: bounce out if there's no session.
+  if (loading) return null;
+  if (!session) return <Redirect href="/(onboarding)/welcome" />;
+
   return (
     <Tabs
       screenOptions={{
