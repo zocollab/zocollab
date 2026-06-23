@@ -1,5 +1,6 @@
 // src/components/explore/explore-header.tsx
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { SegmentedToggle } from '@/components/feed/segmented-toggle';
 
@@ -16,7 +17,7 @@ export function ExploreHeader({ audienceIndex, onAudienceChange }: Props) {
         <Pressable style={styles.circle}>
           <Ionicons name="sparkles" size={18} color="#fff" />
         </Pressable>
-        <Pressable style={styles.circle}>
+        <Pressable style={styles.circle} onPress={() => router.push('/notifications')}>
           <Ionicons name="notifications-outline" size={18} color="#fff" />
         </Pressable>
       </View>
