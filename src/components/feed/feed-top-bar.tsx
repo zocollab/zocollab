@@ -1,5 +1,6 @@
 // src/components/feed/feed-top-bar.tsx
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SegmentedToggle } from '@/components/feed/segmented-toggle';
@@ -12,10 +13,10 @@ export function FeedTopBar({ audienceIndex, onAudienceChange }: Props) {
     <View style={[styles.bar, { paddingTop: insets.top + 8 }]}>
       <SegmentedToggle options={['Brands', 'Creators']} index={audienceIndex} onChange={onAudienceChange} />
       <View style={styles.actions}>
-        <Pressable style={styles.circle}>
+        <Pressable style={styles.circle} onPress={() => router.push('/search')}>
           <Ionicons name="search" size={20} color="#fff" />
         </Pressable>
-        <Pressable style={styles.circle}>
+        <Pressable style={styles.circle} onPress={() => router.push('/notifications')}>
           <Ionicons name="notifications-outline" size={20} color="#fff" />
         </Pressable>
       </View>

@@ -11,7 +11,7 @@ export function ExploreHeader({ audienceIndex, onAudienceChange }: Props) {
     <View style={styles.row}>
       <SegmentedToggle options={['Brands', 'Creators']} index={audienceIndex} onChange={onAudienceChange} />
       <View style={styles.actions}>
-        <Pressable style={styles.circle}>
+        <Pressable style={styles.circle} onPress={() => router.push('/search')}>
           <Ionicons name="search" size={18} color="#fff" />
         </Pressable>
         <Pressable style={styles.circle}>
